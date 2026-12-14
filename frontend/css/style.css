@@ -2288,14 +2288,21 @@ body.auth-page { background: #081126; }
 .hero-slide h1,
 .hero-slide p.lead,
 .hero-slide .hero-actions {
-  opacity: 0;
-  transform: translateY(28px);
+  opacity: 1;
+  transform: none;
   transition: opacity .7s cubic-bezier(.22, 1, .36, 1), transform .7s cubic-bezier(.22, 1, .36, 1);
 }
-.hero-slide.is-active .eyebrow { opacity: 1; transform: none; transition-delay: .12s; }
-.hero-slide.is-active h1 { opacity: 1; transform: none; transition-delay: .22s; }
-.hero-slide.is-active p.lead { opacity: 1; transform: none; transition-delay: .34s; }
-.hero-slide.is-active .hero-actions { opacity: 1; transform: none; transition-delay: .46s; }
+.hero-carousel.ready .hero-slide:not(.is-active) .eyebrow,
+.hero-carousel.ready .hero-slide:not(.is-active) h1,
+.hero-carousel.ready .hero-slide:not(.is-active) p.lead,
+.hero-carousel.ready .hero-slide:not(.is-active) .hero-actions {
+  opacity: 0;
+  transform: translateY(28px);
+}
+.hero-carousel.ready .hero-slide.is-active .eyebrow { opacity: 1; transform: none; transition-delay: .12s; }
+.hero-carousel.ready .hero-slide.is-active h1 { opacity: 1; transform: none; transition-delay: .22s; }
+.hero-carousel.ready .hero-slide.is-active p.lead { opacity: 1; transform: none; transition-delay: .34s; }
+.hero-carousel.ready .hero-slide.is-active .hero-actions { opacity: 1; transform: none; transition-delay: .46s; }
 
 .hero-nav {
   position: absolute;

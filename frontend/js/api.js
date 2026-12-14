@@ -270,6 +270,7 @@ function iniciarHeroCarousel() {
   const root = document.getElementById('hero-carousel');
   if (!root || root.dataset.ready) return;
   root.dataset.ready = '1';
+  root.classList.add('ready');
 
   const slides = Array.from(root.querySelectorAll('.hero-slide'));
   const dots = Array.from(root.querySelectorAll('.hero-dot'));
