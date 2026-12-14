@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Horarios â€” Club de Voley</title>
-<link rel="stylesheet" href="css/style.css?v=20260408f">
+<title>Horarios — Club de Voley</title>
+<link rel="stylesheet" href="css/style.css?v=20260408g">
 </head>
 <body>
 
@@ -16,32 +16,43 @@
       <a href="noticias.html">Noticias</a>
       <a href="horarios.html" class="active">Horarios</a>
       <a href="resultados.html">Resultados</a>
-      <a href="galeria.html">GalerÃ­a</a>
+      <a href="galeria.html">Galería</a>
     </nav>
     <div class="nav-actions" id="nav-actions"></div>
   </div>
 </header>
 
-<section class="block">
+<section class="page-hero">
   <div class="wrap">
-    <div class="section-title">
-      <h2>Horarios de entrenamiento</h2>
-      <span class="tag">Por equipo y categorÃ­a</span>
-    </div>
-    <div id="lista"><div class="empty-state">Cargando horariosâ€¦</div></div>
+    <div class="eyebrow">Entrenamientos</div>
+    <h1>Horarios del <span class="text-gradient">club</span></h1>
+    <p class="lead">Encontrá el día, hora y lugar de entrenamiento de cada equipo.</p>
   </div>
 </section>
 
-<footer class="site-footer"><div class="wrap">Club de Voley â€” Sitio institucional</div></footer>
+<section class="block">
+  <div class="wrap">
+    <div class="section-title">
+      <h2>Cronograma semanal</h2>
+      <span class="tag">Organizado por equipo y categoría</span>
+    </div>
+    <div id="lista" class="schedule-list"><div class="empty-state">Cargando horarios...</div></div>
+  </div>
+</section>
 
-<script src="js/api.js?v=20260408f"></script>
+<footer class="site-footer"><div class="wrap">Club de Voley — Sitio institucional</div></footer>
+
+<script src="js/api.js?v=20260408g"></script>
 <script>
+const DIAS = { lunes:1, martes:2, 'miércoles':3, miercoles:3, jueves:4, viernes:5, 'sábado':6, sabado:6, domingo:7 };
+function ordenDia(d){ return DIAS[(d||'').toLowerCase().trim()] || 99; }
+
 async function cargar() {
   const cont = document.getElementById('lista');
   try {
     const horarios = await apiFetch('/horarios');
     if (horarios.length === 0) {
-      cont.innerHTML = '<div class="empty-state">AÃºn no hay horarios cargados.</div>';
+      cont.innerHTML = '<div class="empty-state">Aún no hay horarios cargados.</div>';
       return;
     }
     const porEquipo = {};
@@ -49,16 +60,36 @@ async function cargar() {
       porEquipo[h.nombre_equipo] = porEquipo[h.nombre_equipo] || [];
       porEquipo[h.nombre_equipo].push(h);
     });
-    cont.innerHTML = Object.entries(porEquipo).map(([equipo, filas]) => `
-      <div class="card" style="margin-bottom:16px;">
-        <h3>${esc(equipo)}</h3>
-        ${filas.map(f => `
-          <div class="horario-row">
-            <div class="dia">${esc(f.dia)}</div>
-            <div>${f.hora_inicio.slice(0,5)} a ${f.hora_fin.slice(0,5)} hs</div>
-            <div>${esc(f.lugar || 'â€”')}</div>
+    cont.innerHTML = Object.entries(porEquipo).map(([equipo, filas]) => {
+      filas.sort((a,b) => ordenDia(a.dia) - ordenDia(b.dia) || a.hora_inicio.localeCompare(b.hora_inicio));
+      return `
+      <article class="schedule-card">
+        <div class="schedule-card-head">
+          <span class="schedule-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
+          </span>
+          <div>
+            <h3>${esc(equipo)}</h3>
+            <p>${filas.length} ${filas.length === 1 ? 'entrenamiento semanal' : 'entrenamientos semanales'}</p>
+          </div>
+        </div>
+        <div class="schedule-rows">
+          ${filas.map(f => `
+          <div class="schedule-row">
+            <div class="schedule-day"><span class="day-pill">${esc(f.dia)}</span></div>
+            <div class="schedule-time">
+              <span class="time-main">${esc(f.hora_inicio.slice(0,5))} - ${esc(f.hora_fin.slice(0,5))}</span>
+              <span class="time-label">hs</span>
+            </div>
+            <div class="schedule-place">
+              <span class="place-dot" aria-hidden="true"></span>
+              <span>${esc(f.lugar || 'A confirmar')}</span>
+            </div>
           </div>`).join('')}
-      </div>`).join('');
+        </div>
+      </article>`;
+    }).join('');
+    if (window.refrescarAnimaciones) window.refrescarAnimaciones();
   } catch (e) {
     cont.innerHTML = `<div class="empty-state">No se pudo conectar con el servidor (${esc(e.message)}).</div>`;
   }
@@ -67,6 +98,3 @@ cargar();
 </script>
 </body>
 </html>
-
-
-

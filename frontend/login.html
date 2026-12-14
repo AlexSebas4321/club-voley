@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Iniciar sesiÃ³n â€” Club de Voley</title>
-<link rel="stylesheet" href="css/style.css?v=20260408f">
+<title>Iniciar sesión — Club de Voley</title>
+<link rel="stylesheet" href="css/style.css?v=20260408g">
 </head>
 <body class="auth-page">
 
@@ -15,15 +15,15 @@
   <div class="auth-brand">
     <span class="ball big-ball"></span>
     <h1>Club de Voley</h1>
-    <p>Toda la informaciÃ³n del club en un solo lugar</p>
-    <a class="auth-back" href="index.html">â† Volver al inicio</a>
+    <p>Toda la información del club en un solo lugar</p>
+    <a class="auth-back" href="index.html">→ Volver al inicio</a>
   </div>
 
   <div class="auth-cards">
     <div class="auth-col">
       <div class="auth-card">
         <div class="auth-card-head">
-          <h2>Iniciar sesiÃ³n</h2>
+          <h2>Iniciar sesión</h2>
           <span class="badge gold">Bienvenido de nuevo</span>
         </div>
         <form id="form-login" class="form-box auth-form">
@@ -36,15 +36,15 @@
             </div>
           </div>
           <div class="field">
-            <label for="login-pass">ContraseÃ±a</label>
+            <label for="login-pass">Contraseña</label>
             <div class="input-icon">
               <span>ðŸ”’</span>
-              <input type="password" id="login-pass" name="contrasena" autocomplete="current-password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required>
-              <button type="button" class="pass-toggle" data-target="login-pass" aria-label="Mostrar contraseÃ±a">ðŸ‘ï¸</button>
+              <input type="password" id="login-pass" name="contrasena" autocomplete="current-password" placeholder="••••••••" required>
+              <button type="button" class="pass-toggle" data-target="login-pass" aria-label="Mostrar contraseña">ðŸ‘ï¸</button>
             </div>
           </div>
           <button class="btn btn-primary btn-block" type="submit">Ingresar</button>
-          <p class="auth-hint">Â¿No tenÃ©s cuenta? UsÃ¡ el formulario de registro.</p>
+          <p class="auth-hint">¿No tenés cuenta? Usá el formulario de registro.</p>
         </form>
         <div class="auth-perks">
           <span class="auth-perks-title">Un acceso para todo el club</span>
@@ -80,11 +80,11 @@
             </div>
           </div>
           <div class="field">
-            <label for="reg-pass">ContraseÃ±a</label>
+            <label for="reg-pass">Contraseña</label>
             <div class="input-icon">
               <span>ðŸ”’</span>
-              <input type="password" id="reg-pass" name="contrasena" autocomplete="new-password" placeholder="MÃ­nimo 6 caracteres" required minlength="6">
-              <button type="button" class="pass-toggle" data-target="reg-pass" aria-label="Mostrar contraseÃ±a">ðŸ‘ï¸</button>
+              <input type="password" id="reg-pass" name="contrasena" autocomplete="new-password" placeholder="Mínimo 6 caracteres" required minlength="6">
+              <button type="button" class="pass-toggle" data-target="reg-pass" aria-label="Mostrar contraseña">ðŸ‘ï¸</button>
             </div>
           </div>
           <div class="field">
@@ -95,7 +95,7 @@
             </div>
           </div>
           <div class="field">
-            <label for="reg-posicion">PosiciÃ³n de juego</label>
+            <label for="reg-posicion">Posición de juego</label>
             <div class="input-icon">
               <span>ðŸ</span>
               <select id="reg-posicion" name="posicion">
@@ -104,21 +104,21 @@
                 <option>Punta</option>
                 <option>Central</option>
                 <option>Opuesto</option>
-                <option>LÃ­bero</option>
+                <option>Líbero</option>
               </select>
             </div>
           </div>
           <button class="btn btn-gold btn-block" type="submit">Crear cuenta</button>
-          <p class="auth-hint">Luego podÃ©s iniciar sesiÃ³n con tu email y contraseÃ±a.</p>
+          <p class="auth-hint">Luego podés iniciar sesión con tu email y contraseña.</p>
         </form>
       </div>
     </div>
   </div>
 </section>
 
-<footer class="site-footer"><div class="wrap">Club de Voley â€” Sitio institucional</div></footer>
+<footer class="site-footer"><div class="wrap">Club de Voley — Sitio institucional</div></footer>
 
-<script src="js/api.js?v=20260408f"></script>
+<script src="js/api.js?v=20260408g"></script>
 <script>
 document.getElementById('form-login').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -157,7 +157,7 @@ document.getElementById('form-registro').addEventListener('submit', async (e) =>
         posicion: document.getElementById('reg-posicion').value || null,
       },
     });
-    alertBox.innerHTML = `<div class="alert alert-ok">Cuenta creada. Ya podÃ©s iniciar sesiÃ³n con tu email y contraseÃ±a.</div>`;
+    alertBox.innerHTML = `<div class="alert alert-ok">Cuenta creada. Ya podés iniciar sesión con tu email y contraseña.</div>`;
     e.target.reset();
   } catch (err) {
     alertBox.innerHTML = `<div class="alert alert-error">${esc(err.message)}</div>`;
@@ -171,7 +171,7 @@ document.querySelectorAll('.pass-toggle').forEach((boton) => {
     const visible = input.type === 'text';
     input.type = visible ? 'password' : 'text';
     boton.classList.toggle('is-visible', !visible);
-    boton.setAttribute('aria-label', visible ? 'Mostrar contraseÃ±a' : 'Ocultar contraseÃ±a');
+    boton.setAttribute('aria-label', visible ? 'Mostrar contraseña' : 'Ocultar contraseña');
   });
 });
 </script>

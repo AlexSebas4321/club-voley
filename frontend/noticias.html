@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Noticias â€” Club de Voley</title>
-<link rel="stylesheet" href="css/style.css?v=20260408f">
+<title>Noticias — Club de Voley</title>
+<link rel="stylesheet" href="css/style.css?v=20260408g">
 </head>
 <body>
 
@@ -16,42 +16,64 @@
       <a href="noticias.html" class="active">Noticias</a>
       <a href="horarios.html">Horarios</a>
       <a href="resultados.html">Resultados</a>
-      <a href="galeria.html">GalerÃ­a</a>
+      <a href="galeria.html">Galería</a>
     </nav>
     <div class="nav-actions" id="nav-actions"></div>
   </div>
 </header>
 
+<section class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">Novedades</div>
+    <h1>Noticias del <span class="text-gradient">club</span></h1>
+    <p class="lead">Comunicados, fechas importantes y todo lo que pasa en el club.</p>
+  </div>
+</section>
+
 <section class="block">
   <div class="wrap">
     <div class="section-title">
-      <h2>Noticias del club</h2>
-      <span class="tag">Publicadas por directores tÃ©cnicos y administraciÃ³n</span>
+      <h2>Últimas publicaciones</h2>
+      <span class="tag">Publicadas por directores técnicos y administración</span>
     </div>
-    <div id="lista" class="grid grid-3">
-      <div class="empty-state">Cargando noticiasâ€¦</div>
+    <div id="lista" class="news-grid">
+      <div class="empty-state">Cargando noticias...</div>
     </div>
   </div>
 </section>
 
-<footer class="site-footer"><div class="wrap">Club de Voley â€” Sitio institucional</div></footer>
+<footer class="site-footer"><div class="wrap">Club de Voley — Sitio institucional</div></footer>
 
-<script src="js/api.js?v=20260408f"></script>
+<script src="js/api.js?v=20260408g"></script>
 <script>
 async function cargar() {
   const cont = document.getElementById('lista');
   try {
     const noticias = await apiFetch('/noticias');
     if (noticias.length === 0) {
-      cont.innerHTML = '<div class="empty-state">TodavÃ­a no hay noticias publicadas. VolvÃ© pronto.</div>';
+      cont.innerHTML = '<div class="empty-state">Todavía no hay noticias publicadas. Volvé pronto.</div>';
       return;
     }
-    cont.innerHTML = noticias.map(n => `
-      <div class="card">
-        <span class="meta">${new Date(n.fecha_publicacion).toLocaleDateString('es-AR')} Â· ${esc(n.autor || 'Club')}</span>
-        <h3>${esc(n.titulo)}</h3>
-        <p>${esc(n.contenido)}</p>
-      </div>`).join('');
+    cont.innerHTML = noticias.map((n, i) => {
+      const fecha = new Date(n.fecha_publicacion);
+      const dia = fecha.toLocaleDateString('es-AR', { day: '2-digit' });
+      const mes = fecha.toLocaleDateString('es-AR', { month: 'short' }).replace('.', '');
+      const anio = fecha.getFullYear();
+      return `
+      <article class="news-card ${i === 0 ? 'news-card-featured' : ''}">
+        <div class="news-date">
+          <span class="news-day">${dia}</span>
+          <span class="news-month">${esc(mes)}</span>
+          <span class="news-year">${anio}</span>
+        </div>
+        <div class="news-body">
+          <span class="news-meta">${esc(n.autor || 'Club')}</span>
+          <h3>${esc(n.titulo)}</h3>
+          <p>${esc(n.contenido)}</p>
+        </div>
+      </article>`;
+    }).join('');
+    if (window.refrescarAnimaciones) window.refrescarAnimaciones();
   } catch (e) {
     cont.innerHTML = `<div class="empty-state">No se pudo conectar con el servidor (${esc(e.message)}).</div>`;
   }
@@ -60,6 +82,3 @@ cargar();
 </script>
 </body>
 </html>
-
-
-

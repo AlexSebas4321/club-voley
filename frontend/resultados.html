@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Resultados â€” Club de Voley</title>
-<link rel="stylesheet" href="css/style.css?v=20260408f">
+<title>Resultados — Club de Voley</title>
+<link rel="stylesheet" href="css/style.css?v=20260408g">
 </head>
 <body>
 
@@ -16,42 +16,87 @@
       <a href="noticias.html">Noticias</a>
       <a href="horarios.html">Horarios</a>
       <a href="resultados.html" class="active">Resultados</a>
-      <a href="galeria.html">GalerÃ­a</a>
+      <a href="galeria.html">Galería</a>
     </nav>
     <div class="nav-actions" id="nav-actions"></div>
   </div>
 </header>
 
-<section class="block">
+<section class="page-hero">
   <div class="wrap">
-    <div class="section-title">
-      <h2>Resultados de partidos</h2>
-      <span class="tag">Ãšltimos encuentros de todos los equipos</span>
-    </div>
-    <div id="lista"><div class="empty-state">Cargando resultadosâ€¦</div></div>
+    <div class="eyebrow">Competencia</div>
+    <h1>Resultados de <span class="text-gradient">partidos</span></h1>
+    <p class="lead">Marcadores y encuentros recientes de todos los equipos del club.</p>
   </div>
 </section>
 
-<footer class="site-footer"><div class="wrap">Club de Voley â€” Sitio institucional</div></footer>
+<section class="block">
+  <div class="wrap">
+    <div class="section-title">
+      <h2>Últimos encuentros</h2>
+      <span class="tag">Actualizados por el cuerpo técnico</span>
+    </div>
+    <div id="lista" class="results-list"><div class="empty-state">Cargando resultados...</div></div>
+  </div>
+</section>
 
-<script src="js/api.js?v=20260408f"></script>
+<footer class="site-footer"><div class="wrap">Club de Voley — Sitio institucional</div></footer>
+
+<script src="js/api.js?v=20260408g"></script>
 <script>
+function parseResultado(r) {
+  const m = String(r || '').match(/(\d+)\s*[-:]\s*(\d+)/);
+  return m ? { a: Number(m[1]), b: Number(m[2]) } : null;
+}
+function estadoPartido(resultado) {
+  const p = parseResultado(resultado);
+  if (!p) return { label: 'Programado', cls: 'is-pending' };
+  if (p.a > p.b) return { label: 'Ganado', cls: 'is-win' };
+  if (p.a < p.b) return { label: 'Perdido', cls: 'is-loss' };
+  return { label: 'Empate', cls: 'is-draw' };
+}
+function formatFecha(fecha) {
+  const d = new Date(fecha);
+  if (Number.isNaN(d.getTime())) return { dia: '--', mes: '---', full: 'Fecha a confirmar' };
+  return {
+    dia: d.toLocaleDateString('es-AR', { day: '2-digit' }),
+    mes: d.toLocaleDateString('es-AR', { month: 'short' }).replace('.', ''),
+    full: d.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+  };
+}
+
 async function cargar() {
   const cont = document.getElementById('lista');
   try {
     const partidos = await apiFetch('/partidos');
     if (partidos.length === 0) {
-      cont.innerHTML = '<div class="empty-state">TodavÃ­a no hay partidos cargados.</div>';
+      cont.innerHTML = '<div class="empty-state">Todavía no hay partidos cargados.</div>';
       return;
     }
-    cont.innerHTML = partidos.map(p => `
-      <div class="score-row">
-        <div>
-          <div class="teams">${esc(p.nombre_equipo)} vs. ${esc(p.rival)}</div>
-          <div class="fecha">${new Date(p.fecha).toLocaleDateString('es-AR')}</div>
+    cont.innerHTML = partidos.map((p) => {
+      const estado = estadoPartido(p.resultado);
+      const f = formatFecha(p.fecha);
+      return `
+      <article class="result-card ${estado.cls}">
+        <div class="result-date">
+          <span class="result-day">${esc(f.dia)}</span>
+          <span class="result-month">${esc(f.mes)}</span>
         </div>
-        <div class="score">${esc(p.resultado || 'â€”')}</div>
-      </div>`).join('');
+        <div class="result-main">
+          <div class="result-teams">
+            <span class="team team-home">${esc(p.nombre_equipo)}</span>
+            <span class="result-vs">vs</span>
+            <span class="team team-away">${esc(p.rival)}</span>
+          </div>
+          <div class="result-meta">${esc(f.full)}</div>
+        </div>
+        <div class="result-side">
+          <div class="result-score">${esc(p.resultado || '—')}</div>
+          <span class="result-badge ${estado.cls}">${estado.label}</span>
+        </div>
+      </article>`;
+    }).join('');
+    if (window.refrescarAnimaciones) window.refrescarAnimaciones();
   } catch (e) {
     cont.innerHTML = `<div class="empty-state">No se pudo conectar con el servidor (${esc(e.message)}).</div>`;
   }
@@ -60,6 +105,3 @@ cargar();
 </script>
 </body>
 </html>
-
-
-

@@ -32,7 +32,7 @@ const Sesion = {
 
 // Escapa caracteres HTML para prevenir XSS al renderizar datos con innerHTML
 function esc(valor) {
-  return String(valor ?? '').replace(/[&<>"']/g, (c) => ({
+  return String(valor ?'').replace(/[&<>"']/g, (c) => ({
     '&': '&amp;',
     '<': '&lt;',
     '>': '&gt;',
