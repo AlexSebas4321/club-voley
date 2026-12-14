@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Horarios — Club de Voley</title>
-<link rel="stylesheet" href="css/style.css">
+<title>Horarios â€” Club de Voley</title>
+<link rel="stylesheet" href="css/style.css?v=20260408">
 </head>
 <body>
 
@@ -16,7 +16,7 @@
       <a href="noticias.html">Noticias</a>
       <a href="horarios.html" class="active">Horarios</a>
       <a href="resultados.html">Resultados</a>
-      <a href="galeria.html">Galería</a>
+      <a href="galeria.html">GalerÃ­a</a>
     </nav>
     <div class="nav-actions" id="nav-actions"></div>
   </div>
@@ -26,22 +26,22 @@
   <div class="wrap">
     <div class="section-title">
       <h2>Horarios de entrenamiento</h2>
-      <span class="tag">Por equipo y categoría</span>
+      <span class="tag">Por equipo y categorÃ­a</span>
     </div>
-    <div id="lista"><div class="empty-state">Cargando horarios…</div></div>
+    <div id="lista"><div class="empty-state">Cargando horariosâ€¦</div></div>
   </div>
 </section>
 
-<footer class="site-footer"><div class="wrap">Club de Voley — Sitio institucional</div></footer>
+<footer class="site-footer"><div class="wrap">Club de Voley â€” Sitio institucional</div></footer>
 
-<script src="js/api.js"></script>
+<script src="js/api.js?v=20260408"></script>
 <script>
 async function cargar() {
   const cont = document.getElementById('lista');
   try {
     const horarios = await apiFetch('/horarios');
     if (horarios.length === 0) {
-      cont.innerHTML = '<div class="empty-state">Aún no hay horarios cargados.</div>';
+      cont.innerHTML = '<div class="empty-state">AÃºn no hay horarios cargados.</div>';
       return;
     }
     const porEquipo = {};
@@ -56,7 +56,7 @@ async function cargar() {
           <div class="horario-row">
             <div class="dia">${esc(f.dia)}</div>
             <div>${f.hora_inicio.slice(0,5)} a ${f.hora_fin.slice(0,5)} hs</div>
-            <div>${esc(f.lugar || '—')}</div>
+            <div>${esc(f.lugar || 'â€”')}</div>
           </div>`).join('')}
       </div>`).join('');
   } catch (e) {
@@ -67,3 +67,4 @@ cargar();
 </script>
 </body>
 </html>
+

@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Noticias — Club de Voley</title>
-<link rel="stylesheet" href="css/style.css">
+<title>Noticias â€” Club de Voley</title>
+<link rel="stylesheet" href="css/style.css?v=20260408">
 </head>
 <body>
 
@@ -16,7 +16,7 @@
       <a href="noticias.html" class="active">Noticias</a>
       <a href="horarios.html">Horarios</a>
       <a href="resultados.html">Resultados</a>
-      <a href="galeria.html">Galería</a>
+      <a href="galeria.html">GalerÃ­a</a>
     </nav>
     <div class="nav-actions" id="nav-actions"></div>
   </div>
@@ -26,29 +26,29 @@
   <div class="wrap">
     <div class="section-title">
       <h2>Noticias del club</h2>
-      <span class="tag">Publicadas por directores técnicos y administración</span>
+      <span class="tag">Publicadas por directores tÃ©cnicos y administraciÃ³n</span>
     </div>
     <div id="lista" class="grid grid-3">
-      <div class="empty-state">Cargando noticias…</div>
+      <div class="empty-state">Cargando noticiasâ€¦</div>
     </div>
   </div>
 </section>
 
-<footer class="site-footer"><div class="wrap">Club de Voley — Sitio institucional</div></footer>
+<footer class="site-footer"><div class="wrap">Club de Voley â€” Sitio institucional</div></footer>
 
-<script src="js/api.js"></script>
+<script src="js/api.js?v=20260408"></script>
 <script>
 async function cargar() {
   const cont = document.getElementById('lista');
   try {
     const noticias = await apiFetch('/noticias');
     if (noticias.length === 0) {
-      cont.innerHTML = '<div class="empty-state">Todavía no hay noticias publicadas. Volvé pronto.</div>';
+      cont.innerHTML = '<div class="empty-state">TodavÃ­a no hay noticias publicadas. VolvÃ© pronto.</div>';
       return;
     }
     cont.innerHTML = noticias.map(n => `
       <div class="card">
-        <span class="meta">${new Date(n.fecha_publicacion).toLocaleDateString('es-AR')} · ${esc(n.autor || 'Club')}</span>
+        <span class="meta">${new Date(n.fecha_publicacion).toLocaleDateString('es-AR')} Â· ${esc(n.autor || 'Club')}</span>
         <h3>${esc(n.titulo)}</h3>
         <p>${esc(n.contenido)}</p>
       </div>`).join('');
@@ -60,3 +60,4 @@ cargar();
 </script>
 </body>
 </html>
+

@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Panel de Administración — Club de Voley</title>
-<link rel="stylesheet" href="css/style.css">
+<title>Panel de AdministraciÃ³n â€” Club de Voley</title>
+<link rel="stylesheet" href="css/style.css?v=20260408">
 </head>
 <body class="panel-page">
 
@@ -15,25 +15,25 @@
   <div class="wrap nav-row">
     <a class="brand" href="index.html"><span class="ball"></span> Club de Voley</a>
     <div class="nav-actions">
-      <button class="btn btn-ghost btn-sm" onclick="Sesion.cerrar()">Cerrar sesión</button>
+      <button class="btn btn-ghost btn-sm" onclick="Sesion.cerrar()">Cerrar sesiÃ³n</button>
     </div>
   </div>
 </header>
 
 <div class="panel-shell">
   <aside class="panel-side">
-    <div class="brand-panel"><span class="ball" style="width:22px;height:22px"></span> Administración</div>
-    <div class="who" id="quien-soy">Cargando…</div>
+    <div class="brand-panel"><span class="ball" style="width:22px;height:22px"></span> AdministraciÃ³n</div>
+    <div class="who" id="quien-soy">Cargandoâ€¦</div>
     <nav>
-      <a href="#resumen" class="tab-link active" data-tab="resumen"><span class="ico">◈</span> Resumen</a>
-      <a href="#usuarios" class="tab-link" data-tab="usuarios"><span class="ico">👥</span> Usuarios</a>
-      <a href="#equipos" class="tab-link" data-tab="equipos"><span class="ico">🏐</span> Equipos y categorías</a>
-      <a href="#noticias" class="tab-link" data-tab="noticias"><span class="ico">📰</span> Noticias</a>
-      <a href="#resultados" class="tab-link" data-tab="resultados"><span class="ico">🏆</span> Resultados</a>
-      <a href="#horarios" class="tab-link" data-tab="horarios"><span class="ico">🕒</span> Horarios</a>
-      <a href="#mensajes" class="tab-link" data-tab="mensajes"><span class="ico">✉️</span> Enviar correo</a>
-      <a href="#chat" class="tab-link" data-tab="chat"><span class="ico">💬</span> Chat interno</a>
-      <a href="#historial" class="tab-link" data-tab="historial"><span class="ico">🗂️</span> Historial de envíos</a>
+      <a href="#resumen" class="tab-link active" data-tab="resumen"><span class="ico">â—ˆ</span> Resumen</a>
+      <a href="#usuarios" class="tab-link" data-tab="usuarios"><span class="ico">ðŸ‘¥</span> Usuarios</a>
+      <a href="#equipos" class="tab-link" data-tab="equipos"><span class="ico">ðŸ</span> Equipos y categorÃ­as</a>
+      <a href="#noticias" class="tab-link" data-tab="noticias"><span class="ico">ðŸ“°</span> Noticias</a>
+      <a href="#resultados" class="tab-link" data-tab="resultados"><span class="ico">ðŸ†</span> Resultados</a>
+      <a href="#horarios" class="tab-link" data-tab="horarios"><span class="ico">ðŸ•’</span> Horarios</a>
+      <a href="#mensajes" class="tab-link" data-tab="mensajes"><span class="ico">âœ‰ï¸</span> Enviar correo</a>
+      <a href="#chat" class="tab-link" data-tab="chat"><span class="ico">ðŸ’¬</span> Chat interno</a>
+      <a href="#historial" class="tab-link" data-tab="historial"><span class="ico">ðŸ—‚ï¸</span> Historial de envÃ­os</a>
     </nav>
   </aside>
 
@@ -42,45 +42,45 @@
     <section id="tab-resumen" class="tab-view">
       <div class="section-title"><h2>Resumen general</h2></div>
       <div id="estadisticas" class="estadisticas"></div>
-      <div class="panel-section"><h3>Últimas noticias</h3><div id="res-noticias" class="grid grid-2"><div class="empty-state">Cargando…</div></div></div>
+      <div class="panel-section"><h3>Ãšltimas noticias</h3><div id="res-noticias" class="grid grid-2"><div class="empty-state">Cargandoâ€¦</div></div></div>
     </section>
 
     <section id="tab-usuarios" class="tab-view" style="display:none">
-      <div class="section-title"><h2>Gestión de usuarios</h2></div>
+      <div class="section-title"><h2>GestiÃ³n de usuarios</h2></div>
       <div id="usr-alert"></div>
       <form id="form-usuario" class="form-box" style="max-width:520px; margin-bottom:28px;">
         <div class="field"><label>Nombre</label><input type="text" id="u-nombre" required></div>
         <div class="field"><label>Email</label><input type="email" id="u-email" required></div>
-        <div class="field"><label>Contraseña</label><input type="password" id="u-pass" required minlength="6"></div>
+        <div class="field"><label>ContraseÃ±a</label><input type="password" id="u-pass" required minlength="6"></div>
         <div class="field">
           <label>Rol</label>
           <select id="u-rol">
             <option value="jugador">Jugador</option>
-            <option value="director_tecnico">Director Técnico</option>
+            <option value="director_tecnico">Director TÃ©cnico</option>
             <option value="administrador">Administrador</option>
           </select>
         </div>
         <button class="btn btn-primary" type="submit">Crear usuario</button>
       </form>
 
-      <div id="tabla-usuarios"><div class="empty-state">Cargando…</div></div>
+      <div id="tabla-usuarios"><div class="empty-state">Cargandoâ€¦</div></div>
     </section>
 
     <section id="tab-equipos" class="tab-view" style="display:none">
-      <div class="section-title"><h2>Categorías</h2></div>
+      <div class="section-title"><h2>CategorÃ­as</h2></div>
       <form id="form-categoria" class="form-box" style="max-width:480px; margin-bottom:20px;">
         <div class="field"><label>Nombre (ej: Sub-14, Mayores)</label><input type="text" id="c-nombre" required></div>
-        <div class="field"><label>Descripción</label><input type="text" id="c-desc"></div>
-        <button class="btn btn-outline" type="submit">Agregar categoría</button>
+        <div class="field"><label>DescripciÃ³n</label><input type="text" id="c-desc"></div>
+        <button class="btn btn-outline" type="submit">Agregar categorÃ­a</button>
       </form>
       <div id="lista-categorias" style="margin-bottom:36px"></div>
 
       <div class="section-title"><h2>Equipos</h2></div>
       <form id="form-equipo" class="form-box" style="max-width:480px; margin-bottom:20px;">
         <div class="field"><label>Nombre del equipo</label><input type="text" id="e-nombre" required></div>
-        <div class="field"><label>Categoría</label><select id="e-categoria"></select></div>
-        <div class="field"><label>Director Técnico</label><select id="e-director"></select></div>
-        <div class="field"><label>Descripción</label><input type="text" id="e-desc"></div>
+        <div class="field"><label>CategorÃ­a</label><select id="e-categoria"></select></div>
+        <div class="field"><label>Director TÃ©cnico</label><select id="e-director"></select></div>
+        <div class="field"><label>DescripciÃ³n</label><input type="text" id="e-desc"></div>
         <button class="btn btn-primary" type="submit">Crear equipo</button>
       </form>
       <div id="lista-equipos"></div>
@@ -90,7 +90,7 @@
       <div class="section-title"><h2>Publicar una noticia</h2></div>
       <div id="admin-noticia-alert"></div>
       <form id="form-admin-noticia" class="form-box" style="max-width:560px">
-        <div class="field"><label>Título</label><input type="text" id="an-titulo" required></div>
+        <div class="field"><label>TÃ­tulo</label><input type="text" id="an-titulo" required></div>
         <div class="field"><label>Contenido</label><textarea id="an-contenido" required></textarea></div>
         <div class="field">
           <label>Estado</label>
@@ -101,7 +101,7 @@
         </div>
         <button class="btn btn-primary" type="submit">Guardar noticia</button>
       </form>
-      <div class="panel-section"><h3>Todas las noticias</h3><div id="admin-todas-noticias" class="grid grid-2"><div class="empty-state">Cargando…</div></div></div>
+      <div class="panel-section"><h3>Todas las noticias</h3><div id="admin-todas-noticias" class="grid grid-2"><div class="empty-state">Cargandoâ€¦</div></div></div>
     </section>
 
     <section id="tab-resultados" class="tab-view" style="display:none">
@@ -114,7 +114,7 @@
         <div class="field"><label>Resultado (ej: 3-1)</label><input type="text" id="ar-resultado" placeholder="3-1"></div>
         <button class="btn btn-primary" type="submit">Guardar partido</button>
       </form>
-      <div class="panel-section"><h3>Historial</h3><div id="admin-lista-resultados"><div class="empty-state">Cargando…</div></div></div>
+      <div class="panel-section"><h3>Historial</h3><div id="admin-lista-resultados"><div class="empty-state">Cargandoâ€¦</div></div></div>
     </section>
 
     <section id="tab-horarios" class="tab-view" style="display:none">
@@ -123,10 +123,10 @@
       <form id="form-admin-horario" class="form-box" style="max-width:480px">
         <div class="field"><label>Equipo</label><select id="ah-equipo" required></select></div>
         <div class="field">
-          <label>Día</label>
+          <label>DÃ­a</label>
           <select id="ah-dia" required>
-            <option>Lunes</option><option>Martes</option><option>Miércoles</option>
-            <option>Jueves</option><option>Viernes</option><option>Sábado</option><option>Domingo</option>
+            <option>Lunes</option><option>Martes</option><option>MiÃ©rcoles</option>
+            <option>Jueves</option><option>Viernes</option><option>SÃ¡bado</option><option>Domingo</option>
           </select>
         </div>
         <div class="field"><label>Hora de inicio</label><input type="time" id="ah-inicio" required></div>
@@ -134,13 +134,13 @@
         <div class="field"><label>Lugar</label><input type="text" id="ah-lugar" placeholder="Gimnasio Municipal"></div>
         <button class="btn btn-primary" type="submit">Agregar horario</button>
       </form>
-      <div class="panel-section"><h3>Horarios cargados</h3><div id="admin-lista-horarios"><div class="empty-state">Cargando…</div></div></div>
+      <div class="panel-section"><h3>Horarios cargados</h3><div id="admin-lista-horarios"><div class="empty-state">Cargandoâ€¦</div></div></div>
     </section>
 
     <section id="tab-mensajes" class="tab-view" style="display:none">
       <div class="section-title"><h2>Enviar mensaje por correo (Gmail)</h2></div>
       <p style="color:var(--ink-soft); font-size:.9rem; max-width:600px;">
-        Se envía un correo real usando la cuenta de Gmail configurada en el servidor (variables
+        Se envÃ­a un correo real usando la cuenta de Gmail configurada en el servidor (variables
         <code>EMAIL_USER</code> / <code>EMAIL_PASS</code> del archivo .env del backend).
       </p>
       <div id="msg-alert"></div>
@@ -150,7 +150,7 @@
           <select id="m-destino" required>
             <option value="todos">Todos los usuarios</option>
             <option value="jugadores">Todos los jugadores</option>
-            <option value="directores">Todos los directores técnicos</option>
+            <option value="directores">Todos los directores tÃ©cnicos</option>
             <option value="equipo">Jugadores de un equipo</option>
             <option value="individual">Una persona puntual</option>
           </select>
@@ -173,14 +173,14 @@
       <div class="section-title"><h2>Chat con jugadores y directores</h2></div>
       <div class="chat-shell">
         <div class="chat-sidebar">
-          <input type="text" id="chat-buscar" class="chat-search" placeholder="Buscar contacto…">
-          <div id="chat-contactos" class="chat-contactos"><div class="empty-state">Cargando…</div></div>
+          <input type="text" id="chat-buscar" class="chat-search" placeholder="Buscar contactoâ€¦">
+          <div id="chat-contactos" class="chat-contactos"><div class="empty-state">Cargandoâ€¦</div></div>
         </div>
         <div class="chat-main">
-          <div class="chat-header" id="chat-header">Seleccioná un contacto para comenzar a chatear.</div>
-          <div id="chat-mensajes" class="chat-mensajes"><div class="empty-state">Elegí un contacto de la lista.</div></div>
+          <div class="chat-header" id="chat-header">SeleccionÃ¡ un contacto para comenzar a chatear.</div>
+          <div id="chat-mensajes" class="chat-mensajes"><div class="empty-state">ElegÃ­ un contacto de la lista.</div></div>
           <form id="chat-form" class="chat-input" style="display:none">
-            <input type="text" id="chat-cuerpo" placeholder="Escribí tu mensaje…" autocomplete="off">
+            <input type="text" id="chat-cuerpo" placeholder="EscribÃ­ tu mensajeâ€¦" autocomplete="off">
             <button class="btn btn-primary btn-sm" type="submit">Enviar</button>
           </form>
         </div>
@@ -189,13 +189,14 @@
 
     <section id="tab-historial" class="tab-view" style="display:none">
       <div class="section-title"><h2>Historial de mensajes enviados</h2></div>
-      <div id="tabla-historial"><div class="empty-state">Cargando…</div></div>
+      <div id="tabla-historial"><div class="empty-state">Cargandoâ€¦</div></div>
     </section>
 
   </main>
 </div>
 
-<script src="js/api.js"></script>
+<script src="js/api.js?v=20260408"></script>
 <script src="js/panel-admin.js"></script>
 </body>
 </html>
+

@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Resultados — Club de Voley</title>
-<link rel="stylesheet" href="css/style.css">
+<title>Resultados â€” Club de Voley</title>
+<link rel="stylesheet" href="css/style.css?v=20260408">
 </head>
 <body>
 
@@ -16,7 +16,7 @@
       <a href="noticias.html">Noticias</a>
       <a href="horarios.html">Horarios</a>
       <a href="resultados.html" class="active">Resultados</a>
-      <a href="galeria.html">Galería</a>
+      <a href="galeria.html">GalerÃ­a</a>
     </nav>
     <div class="nav-actions" id="nav-actions"></div>
   </div>
@@ -26,22 +26,22 @@
   <div class="wrap">
     <div class="section-title">
       <h2>Resultados de partidos</h2>
-      <span class="tag">Últimos encuentros de todos los equipos</span>
+      <span class="tag">Ãšltimos encuentros de todos los equipos</span>
     </div>
-    <div id="lista"><div class="empty-state">Cargando resultados…</div></div>
+    <div id="lista"><div class="empty-state">Cargando resultadosâ€¦</div></div>
   </div>
 </section>
 
-<footer class="site-footer"><div class="wrap">Club de Voley — Sitio institucional</div></footer>
+<footer class="site-footer"><div class="wrap">Club de Voley â€” Sitio institucional</div></footer>
 
-<script src="js/api.js"></script>
+<script src="js/api.js?v=20260408"></script>
 <script>
 async function cargar() {
   const cont = document.getElementById('lista');
   try {
     const partidos = await apiFetch('/partidos');
     if (partidos.length === 0) {
-      cont.innerHTML = '<div class="empty-state">Todavía no hay partidos cargados.</div>';
+      cont.innerHTML = '<div class="empty-state">TodavÃ­a no hay partidos cargados.</div>';
       return;
     }
     cont.innerHTML = partidos.map(p => `
@@ -50,7 +50,7 @@ async function cargar() {
           <div class="teams">${esc(p.nombre_equipo)} vs. ${esc(p.rival)}</div>
           <div class="fecha">${new Date(p.fecha).toLocaleDateString('es-AR')}</div>
         </div>
-        <div class="score">${esc(p.resultado || '—')}</div>
+        <div class="score">${esc(p.resultado || 'â€”')}</div>
       </div>`).join('');
   } catch (e) {
     cont.innerHTML = `<div class="empty-state">No se pudo conectar con el servidor (${esc(e.message)}).</div>`;
@@ -60,3 +60,4 @@ cargar();
 </script>
 </body>
 </html>
+
