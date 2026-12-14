@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GalerÃ­a â€” Club de Voley</title>
-<link rel="stylesheet" href="css/style.css?v=20260408">
+<title>Galería — Club de Voley</title>
+<link rel="stylesheet" href="css/style.css?v=20260408e">
 </head>
 <body>
 
@@ -16,7 +16,7 @@
       <a href="noticias.html">Noticias</a>
       <a href="horarios.html">Horarios</a>
       <a href="resultados.html">Resultados</a>
-      <a href="galeria.html" class="active">GalerÃ­a</a>
+      <a href="galeria.html" class="active">Galería</a>
     </nav>
     <div class="nav-actions" id="nav-actions"></div>
   </div>
@@ -25,29 +25,104 @@
 <section class="block">
   <div class="wrap">
     <div class="section-title">
-      <h2>GalerÃ­a de fotos</h2>
+      <h2>Galería de fotos</h2>
       <span class="tag">Entrenamientos, partidos y eventos del club</span>
     </div>
-    <div class="gallery-grid">
-      <div class="ph">Pretemporada</div>
-      <div class="ph">Mayores A vs. Del Sur</div>
-      <div class="ph">Entrenamiento Sub-14</div>
-      <div class="ph">Torneo apertura</div>
-      <div class="ph">Festejo del plantel</div>
-      <div class="ph">Jornada de sponsors</div>
-      <div class="ph">Final Sub-16</div>
-      <div class="ph">Entrenamiento de saque</div>
-      <div class="ph">Torneo femenino</div>
+
+    <div class="gallery-carousel" id="galeria-carousel">
+      <button class="carousel-btn prev" type="button" aria-label="Anterior" data-gallery-prev>&#10094;</button>
+      <div class="gallery-viewport">
+        <div class="gallery-track" id="galeria-track">
+          <figure class="gallery-slide">
+            <img src="img/galeria-1.jpg" alt="Pretemporada del club" loading="lazy">
+            <figcaption>Pretemporada</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img src="img/galeria-2.jpg" alt="Partido de vóley en cancha" loading="lazy">
+            <figcaption>Mayores A vs. Del Sur</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img src="img/galeria-3.jpg" alt="Jugadores en la red" loading="lazy">
+            <figcaption>Entrenamiento Sub-14</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img src="img/galeria-4.jpg" alt="Acción de juego" loading="lazy">
+            <figcaption>Torneo apertura</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img src="img/galeria-5.jpg" alt="Equipo en cancha" loading="lazy">
+            <figcaption>Festejo del plantel</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img src="img/galeria-6.jpg" alt="Entrenamiento de vóley" loading="lazy">
+            <figcaption>Jornada del club</figcaption>
+          </figure>
+        </div>
+      </div>
+      <button class="carousel-btn next" type="button" aria-label="Siguiente" data-gallery-next>&#10095;</button>
+      <div class="carousel-dots" id="galeria-dots"></div>
     </div>
-    <p style="color:var(--ink-soft); font-size:.85rem; margin-top:18px;">
-      Nota: estas son imÃ¡genes de referencia. Los directores tÃ©cnicos podrÃ¡n subir fotos reales del equipo
-      desde su panel en una futura ampliaciÃ³n del sistema.
-    </p>
+
+    <div class="gallery-grid gallery-grid-static" id="galeria-grid">
+      <figure class="ph gallery-photo"><img src="img/galeria-1.jpg" alt="Pretemporada" loading="lazy"><span>Pretemporada</span></figure>
+      <figure class="ph gallery-photo"><img src="img/galeria-2.jpg" alt="Partido" loading="lazy"><span>Mayores A vs. Del Sur</span></figure>
+      <figure class="ph gallery-photo"><img src="img/galeria-3.jpg" alt="Entrenamiento Sub-14" loading="lazy"><span>Entrenamiento Sub-14</span></figure>
+      <figure class="ph gallery-photo"><img src="img/galeria-4.jpg" alt="Torneo apertura" loading="lazy"><span>Torneo apertura</span></figure>
+      <figure class="ph gallery-photo"><img src="img/galeria-5.jpg" alt="Festejo" loading="lazy"><span>Festejo del plantel</span></figure>
+      <figure class="ph gallery-photo"><img src="img/galeria-6.jpg" alt="Jornada del club" loading="lazy"><span>Jornada del club</span></figure>
+    </div>
   </div>
 </section>
 
-<footer class="site-footer"><div class="wrap">Club de Voley â€” Sitio institucional</div></footer>
+<footer class="site-footer"><div class="wrap">Club de Voley — Sitio institucional</div></footer>
+<script src="js/api.js?v=20260408e"></script>
+<script>
+(function () {
+  const track = document.getElementById('galeria-track');
+  const dotsWrap = document.getElementById('galeria-dots');
+  const prev = document.querySelector('[data-gallery-prev]');
+  const next = document.querySelector('[data-gallery-next]');
+  const root = document.getElementById('galeria-carousel');
+  if (!track || !root) return;
+  const slides = Array.from(track.children);
+  let index = 0;
+  let timer = null;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  function perView() { return window.innerWidth < 700 ? 1 : window.innerWidth < 980 ? 2 : 3; }
+  function maxIndex() { return Math.max(0, slides.length - perView()); }
+  function renderDots() {
+    dotsWrap.innerHTML = '';
+    const total = maxIndex() + 1;
+    for (let i = 0; i < total; i++) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'carousel-dot' + (i === index ? ' is-active' : '');
+      b.setAttribute('aria-label', 'Ir a grupo ' + (i + 1));
+      b.addEventListener('click', () => goTo(i, true));
+      dotsWrap.appendChild(b);
+    }
+  }
+  function update() {
+    const mobile = window.innerWidth < 700;
+    if (mobile) { track.style.transform = ''; return; }
+    const gap = parseFloat(getComputedStyle(track).gap) || 18;
+    const w = slides[0].getBoundingClientRect().width;
+    track.style.transform = `translateX(-${index * (w + gap)}px)`;
+    dotsWrap.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('is-active', i === index));
+  }
+  function goTo(i, restart) { index = Math.max(0, Math.min(i, maxIndex())); update(); if (restart) start(); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function start() { stop(); if (reduce || maxIndex() < 1) return; timer = setInterval(() => goTo(index >= maxIndex() ? 0 : index + 1, false), 3500); }
+  prev.addEventListener('click', () => goTo(index - 1, true));
+  next.addEventListener('click', () => goTo(index + 1, true));
+  root.addEventListener('mouseenter', stop);
+  root.addEventListener('mouseleave', start);
+  window.addEventListener('resize', () => { index = Math.min(index, maxIndex()); renderDots(); update(); });
+  renderDots(); update(); start();
+})();
+</script>
 </body>
 </html>
+
+
 
