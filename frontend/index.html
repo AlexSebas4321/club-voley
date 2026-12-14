@@ -22,18 +22,53 @@
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <div class="eyebrow">Sede oficial del club</div>
-    <h1>Toda la info del club, <span class="text-gradient">en un solo lugar.</span> Ya no en el grupo de WhatsApp.</h1>
-    <p class="lead">Horarios de entrenamiento, resultados, noticias del plantel y pago de cuota online:
-      todo centralizado para jugadores, familias y socios, disponible las 24 horas.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="login.html">Iniciar sesión</a>
-      <a class="btn btn-ghost" href="noticias.html">Ver novedades</a>
-    </div>
+<section class="hero hero-carousel" id="hero-carousel" aria-label="Destacados del club">
+  <div class="hero-slides">
+    <article class="hero-slide is-active" style="--slide-bg:url('img/hero-1.jpg')">
+      <div class="wrap hero-slide-inner">
+        <div class="eyebrow">Sede oficial del club</div>
+        <h1>Toda la info del club, <span class="text-gradient">en un solo lugar.</span></h1>
+        <p class="lead">Horarios, resultados, noticias y cuota online centralizados para jugadores, familias y socios. Disponible las 24 horas.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="login.html">Iniciar sesión</a>
+          <a class="btn btn-ghost" href="noticias.html">Ver novedades</a>
+        </div>
+      </div>
+    </article>
+    <article class="hero-slide" style="--slide-bg:url('img/hero-2.jpg')">
+      <div class="wrap hero-slide-inner">
+        <div class="eyebrow">Entrená con nosotros</div>
+        <h1>Un equipo, <span class="text-gradient">una misma pasión.</span></h1>
+        <p class="lead">Categorías para todas las edades, entrenamientos organizados y un cuerpo técnico comprometido con tu crecimiento.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="horarios.html">Ver horarios</a>
+          <a class="btn btn-ghost" href="galeria.html">Ver galería</a>
+        </div>
+      </div>
+    </article>
+    <article class="hero-slide" style="--slide-bg:url('img/hero-3.jpg')">
+      <div class="wrap hero-slide-inner">
+        <div class="eyebrow">Competencia y resultados</div>
+        <h1>Cada punto <span class="text-gradient">se vive en la cancha.</span></h1>
+        <p class="lead">Seguí los resultados de cada fecha, conocé al plantel y mantenete al día con las novedades del club.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="resultados.html">Ver resultados</a>
+          <a class="btn btn-ghost" href="noticias.html">Últimas noticias</a>
+        </div>
+      </div>
+    </article>
   </div>
-  <div class="hero-ball" aria-hidden="true"><span></span></div>
+
+  <button class="hero-nav hero-nav-prev" type="button" aria-label="Slide anterior" data-carousel-prev="hero-carousel">&#10094;</button>
+  <button class="hero-nav hero-nav-next" type="button" aria-label="Slide siguiente" data-carousel-next="hero-carousel">&#10095;</button>
+
+  <div class="hero-dots" aria-label="Indicadores">
+    <button class="hero-dot is-active" type="button" data-carousel-dot="hero-carousel" data-slide="0" aria-label="Ir al slide 1"></button>
+    <button class="hero-dot" type="button" data-carousel-dot="hero-carousel" data-slide="1" aria-label="Ir al slide 2"></button>
+    <button class="hero-dot" type="button" data-carousel-dot="hero-carousel" data-slide="2" aria-label="Ir al slide 3"></button>
+  </div>
+
+  <div class="hero-progress" aria-hidden="true"><span id="hero-progress-bar"></span></div>
   <a class="scroll-cue" href="#por-que" aria-label="Ver más"><span></span></a>
 </section>
 
@@ -69,8 +104,15 @@
       <h2>Últimas noticias</h2>
       <a href="noticias.html" class="tag">Ver todas →</a>
     </div>
-    <div id="noticias-preview" class="grid grid-3">
-      <div class="empty-state">Cargando novedades…</div>
+    <div class="carousel" id="noticias-carousel">
+      <button class="carousel-btn prev" type="button" aria-label="Anterior" data-carousel-prev="noticias-carousel">&#10094;</button>
+      <div class="carousel-viewport">
+        <div id="noticias-preview" class="carousel-track">
+          <div class="empty-state" style="width:100%">Cargando novedades…</div>
+        </div>
+      </div>
+      <button class="carousel-btn next" type="button" aria-label="Siguiente" data-carousel-next="noticias-carousel">&#10095;</button>
+      <div class="carousel-dots" id="noticias-dots"></div>
     </div>
   </div>
 </section>
@@ -83,20 +125,24 @@
 <script>
 async function cargarPreview() {
   const cont = document.getElementById('noticias-preview');
+  const dots = document.getElementById('noticias-dots');
   try {
     const noticias = await apiFetch('/noticias');
     if (noticias.length === 0) {
-      cont.innerHTML = '<div class="empty-state">Todavía no hay noticias publicadas.</div>';
+      cont.innerHTML = '<div class="empty-state" style="width:100%">Todavía no hay noticias publicadas.</div>';
+      dots.innerHTML = '';
       return;
     }
-    cont.innerHTML = noticias.slice(0, 3).map(n => `
-      <div class="card">
+    cont.innerHTML = noticias.slice(0, 6).map((n) => `
+      <article class="card carousel-card">
         <span class="meta">${new Date(n.fecha_publicacion).toLocaleDateString('es-AR')} · ${esc(n.autor || 'Club')}</span>
         <h3>${esc(n.titulo)}</h3>
         <p>${esc(n.contenido.length > 140 ? n.contenido.slice(0,140) + '…' : n.contenido)}</p>
-      </div>`).join('');
+      </article>`).join('');
+    if (window.iniciarCarruseles) window.iniciarCarruseles();
   } catch (e) {
-    cont.innerHTML = `<div class="empty-state">No se pudo conectar con el servidor. ¿Está corriendo el backend? (${esc(e.message)})</div>`;
+    cont.innerHTML = `<div class="empty-state" style="width:100%">No se pudo conectar con el servidor. ¿Está corriendo el backend? (${esc(e.message)})</div>`;
+    dots.innerHTML = '';
   }
 }
 cargarPreview();
