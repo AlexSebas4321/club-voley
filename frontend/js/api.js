@@ -127,6 +127,7 @@ document.addEventListener('click', (e) => {
 
 // Aparición suave de secciones y tarjetas al hacer scroll
 function prepararReveal() {
+  document.documentElement.classList.add('js-reveal');
   const elementos = Array.from(document.querySelectorAll([
     '.block > .wrap',
     '.card',
@@ -143,7 +144,7 @@ function prepararReveal() {
   ].join(',')));
 
   if (!('IntersectionObserver' in window)) {
-    elementos.forEach((el) => el.classList.add('in-view'));
+    elementos.forEach((el) => { el.classList.add('reveal-target','in-view'); });
     return;
   }
 
@@ -156,14 +157,21 @@ function prepararReveal() {
     });
   }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
 
-  elementos.forEach((el, i) => {
+  const visibles = new Set();
+  elementos.forEach((el) => {
     if (el.dataset.revealPreparado) return;
     el.dataset.revealPreparado = '1';
-    el.classList.add('reveal');
-    if (!el.style.getPropertyValue('--reveal-delay')) {
-      el.style.setProperty('--reveal-delay', Math.min((i % 10) * 45, 320) + 'ms');
+    el.classList.add('reveal-target');
+    const rect = el.getBoundingClientRect();
+    const visible = rect.top < window.innerHeight * 0.96 && rect.bottom > 0;
+    if (visible) {
+      el.classList.add('in-view');
+    } else {
+      const idx = visibles.size;
+      el.style.setProperty('--reveal-delay', Math.min((idx % 10) * 45, 280) + 'ms');
+      visibles.add(el);
+      observer.observe(el);
     }
-    observer.observe(el);
   });
 }
 
