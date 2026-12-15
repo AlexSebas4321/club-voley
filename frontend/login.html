@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Iniciar sesi?n - Club de Voley</title>
-<link rel="stylesheet" href="css/style.css?v=20260408g">
+<link rel="stylesheet" href="css/style.cssv=20260408g">
 </head>
 <body class="auth-page">
 
@@ -16,7 +16,7 @@
     <span class="ball big-ball"></span>
     <h1>Club de Voley</h1>
     <p>Toda la informaci?n del club en un solo lugar</p>
-    <a class="auth-back" href="index.html">â†’Â Volver al inicio</a>
+    <a class="auth-back" href="index.html">â†’Â Volver al inicio</a>
   </div>
 
   <div class="auth-cards">
@@ -36,15 +36,15 @@
             </div>
           </div>
           <div class="field">
-            <label for="login-pass">Contrase?a</label>
+            <label for="login-pass">Contrase?abel>
             <div class="input-icon">
               <span class="input-glyph">Clave</span>
-              <input type="password" id="login-pass" name="contrasena" autocomplete="current-password" placeholder="Tu contrase?a" required>
-              <button type="button" class="pass-toggle" data-target="login-pass" aria-label="Mostrar contrase?a">Mostrar</button>
+              <input type="password" id="login-pass" name="contrase?a" required>
+              <button type="button" class="pass-toggle" data-target="login-pass" aria-label="Mostrar contrase?ar</button>
             </div>
           </div>
           <button class="btn btn-primary btn-block" type="submit">Ingresar</button>
-          <p class="auth-hint">?No ten?s cuenta? Us? el formulario de registro.</p>
+          <p class="auth-hint">No tens cuenta Us el formulario de registro.</p>
         </form>
         <div class="auth-perks">
           <span class="auth-perks-title">Un acceso para todo el club</span>
@@ -80,11 +80,11 @@
             </div>
           </div>
           <div class="field">
-            <label for="reg-pass">Contrase?a</label>
+            <label for="reg-pass">Contrase?abel>
             <div class="input-icon">
               <span class="input-glyph">Clave</span>
-              <input type="password" id="reg-pass" name="contrasena" autocomplete="new-password" placeholder="M?nimo 6 caracteres" required minlength="6">
-              <button type="button" class="pass-toggle" data-target="reg-pass" aria-label="Mostrar contrase?a">Mostrar</button>
+              <input type="password" id="reg-pass" name="contrase?acteres" required minlength="6">
+              <button type="button" class="pass-toggle" data-target="reg-pass" aria-label="Mostrar contrase?ar</button>
             </div>
           </div>
           <div class="field">
@@ -109,16 +109,16 @@
             </div>
           </div>
           <button class="btn btn-gold btn-block" type="submit">Crear cuenta</button>
-          <p class="auth-hint">Luego pod?s iniciar sesi?n con tu email y contrase?a.</p>
+          <p class="auth-hint">Luego pods iniciar sesi?ntrasea.</p>
         </form>
       </div>
     </div>
   </div>
 </section>
 
-<footer class="site-footer"><div class="wrap">Club de Voley â€” Sitio institucional</div></footer>
+<footer class="site-footer"><div class="wrap">Club de Voley  Sitio institucional</div></footer>
 
-<script src="js/api.js?v=20260415a"></script>
+<script src="js/api.jsv=20260415a"></script>
 <script>
 document.getElementById('form-login').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -129,12 +129,12 @@ document.getElementById('form-login').addEventListener('submit', async (e) => {
       method: 'POST',
       body: {
         email: document.getElementById('login-email').value,
-        contrasena: document.getElementById('login-pass').value,
+        contrase?alue,
       },
     });
     Sesion.guardar(data.token, data.usuario);
-    const destino = data.usuario.rol === 'administrador' ? 'panel-admin.html'
-                  : data.usuario.rol === 'director_tecnico' ? 'panel-director.html'
+    const destino = data.usuario.rol === 'administrador'  'panel-admin.html'
+                  : data.usuario.rol === 'director_tecnico'  'panel-director.html'
                   : 'panel-jugador.html';
     window.location.href = destino;
   } catch (err) {
@@ -152,12 +152,12 @@ document.getElementById('form-registro').addEventListener('submit', async (e) =>
       body: {
         nombre: document.getElementById('reg-nombre').value,
         email: document.getElementById('reg-email').value,
-        contrasena: document.getElementById('reg-pass').value,
+        contrase?alue,
         fecha_nacimiento: document.getElementById('reg-nacimiento').value || null,
         posicion: document.getElementById('reg-posicion').value || null,
       },
     });
-    alertBox.innerHTML = `<div class="alert alert-ok">Cuenta creada. Ya pod?s iniciar sesi?n con tu email y contrase?a.</div>`;
+    alertBox.innerHTML = `<div class="alert alert-ok">Cuenta creada. Ya pods iniciar sesi?ntrasea.</div>`;
     e.target.reset();
   } catch (err) {
     alertBox.innerHTML = `<div class="alert alert-error">${esc(err.message)}</div>`;
@@ -169,10 +169,10 @@ document.querySelectorAll('.pass-toggle').forEach((boton) => {
     const input = document.getElementById(boton.dataset.target);
     if (!input) return;
     const visible = input.type === 'text';
-    input.type = visible ? 'password' : 'text';
+    input.type = visible  'password' : 'text';
     boton.classList.toggle('is-visible', !visible);
-    boton.textContent = visible ? 'Mostrar' : 'Ocultar';
-    boton.setAttribute('aria-label', visible ? 'Mostrar contraseÃ±a' : 'Ocultar contraseÃ±a');
+    boton.textContent = visible  'Mostrar' : 'Ocultar';
+    boton.setAttribute('aria-label', visible  'Mostrar contrase?a');
   });
 });
 });

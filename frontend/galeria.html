@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GalerÃ­a â€” Club de Voley</title>
-<link rel="stylesheet" href="css/style.css?v=20260408g">
+<link rel="stylesheet" href="css/style.cssv=20260408g">
 </head>
 <body>
 
@@ -74,8 +74,8 @@
   </div>
 </section>
 
-<footer class="site-footer"><div class="wrap">Club de Voley â€” Sitio institucional</div></footer>
-<script src="js/api.js?v=20260415a"></script>
+<footer class="site-footer"><div class="wrap">Club de Voley  Sitio institucional</div></footer>
+<script src="js/api.jsv=20260415a"></script>
 <script>
 (function () {
   const track = document.getElementById('galeria-track');
@@ -89,14 +89,14 @@
   let timer = null;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function perView() { return window.innerWidth < 700 ? 1 : window.innerWidth < 980 ? 2 : 3; }
+  function perView() { return window.innerWidth < 700  1 : window.innerWidth < 980  2 : 3; }
   function maxIndex() { return Math.max(0, slides.length - perView()); }
   function renderDots() {
     dotsWrap.innerHTML = '';
     const total = maxIndex() + 1;
     for (let i = 0; i < total; i++) {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'carousel-dot' + (i === index ? ' is-active' : '');
+      b.type = 'button'; b.className = 'carousel-dot' + (i === index  ' is-active' : '');
       b.setAttribute('aria-label', 'Ir a grupo ' + (i + 1));
       b.addEventListener('click', () => goTo(i, true));
       dotsWrap.appendChild(b);
@@ -112,7 +112,7 @@
   }
   function goTo(i, restart) { index = Math.max(0, Math.min(i, maxIndex())); update(); if (restart) start(); }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
-  function start() { stop(); if (reduce || maxIndex() < 1) return; timer = setInterval(() => goTo(index >= maxIndex() ? 0 : index + 1, false), 3500); }
+  function start() { stop(); if (reduce || maxIndex() < 1) return; timer = setInterval(() => goTo(index >= maxIndex()  0 : index + 1, false), 3500); }
   prev.addEventListener('click', () => goTo(index - 1, true));
   next.addEventListener('click', () => goTo(index + 1, true));
   root.addEventListener('mouseenter', stop);

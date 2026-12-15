@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Club de Voley</title>
-<link rel="stylesheet" href="css/style.css?v=20260408g">
+<link rel="stylesheet" href="css/style.cssv=20260408g">
 </head>
 <body>
 
@@ -30,15 +30,15 @@
         <h1>Toda la info del club, <span class="text-gradient">en un solo lugar.</span></h1>
         <p class="lead">Horarios, resultados, noticias y cuota online centralizados para jugadores, familias y socios. Disponible las 24 horas.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="login.html">Iniciar sesiÃ³n</a>
+          <a class="btn btn-primary" href="login.html">Iniciar sesi?n</a>
           <a class="btn btn-ghost" href="noticias.html">Ver novedades</a>
         </div>
       </div>
     </article>
     <article class="hero-slide" style="--slide-bg:url('img/hero-2.jpg')">
       <div class="wrap hero-slide-inner">
-        <div class="eyebrow">EntrenÃ¡ con nosotros</div>
-        <h1>Un equipo, <span class="text-gradient">una misma pasiÃ³n.</span></h1>
+        <div class="eyebrow">Entren con nosotros</div>
+        <h1>Un equipo, <span class="text-gradient">una misma pasi?n.</span></h1>
         <p class="lead">CategorÃ­as para todas las edades, entrenamientos organizados y un cuerpo tÃ©cnico comprometido con tu crecimiento.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="horarios.html">Ver horarios</a>
@@ -50,7 +50,7 @@
       <div class="wrap hero-slide-inner">
         <div class="eyebrow">Competencia y resultados</div>
         <h1>Cada punto <span class="text-gradient">se vive en la cancha.</span></h1>
-        <p class="lead">SeguÃ­ los resultados de cada fecha, conocÃ© al plantel y mantenete al dÃ­a con las novedades del club.</p>
+        <p class="lead">Segu los resultados de cada fecha, conoc al plantel y mantenete al d?a con las novedades del club.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="resultados.html">Ver resultados</a>
           <a class="btn btn-ghost" href="noticias.html">Ãšltimas noticias</a>
@@ -80,7 +80,7 @@
     </div>
     <div class="grid grid-3">
       <div class="card">
-        <span class="badge">ComunicaciÃ³n</span>
+        <span class="badge">Comunicaci?n>
         <h3>Nada se pierde</h3>
         <p>Horarios, resultados y noticias centralizados, sin depender de mensajes de WhatsApp que se acumulan.</p>
       </div>
@@ -90,10 +90,16 @@
         <p>Un canal pÃºblico para que nuevos jugadores, familias y sponsors conozcan la actividad del club.</p>
       </div>
       <div class="card">
-        <span class="badge green">GestiÃ³n</span>
-        <h3>Menos trÃ¡mite manual</h3>
+        <span class="badge green">Gesti?n>
+        <h3>Menos tr?mite manual</h3>
         <p>InscripciÃ³n y pago de cuota en lÃ­nea, para aliviar la carga administrativa de los directivos.</p>
       </div>
+    </div>
+    <div class="quick-stats" aria-label="Resumen del club">
+      <div class="quick-stat"><strong>24/7</strong><span>Informaci?n disponible</span></div>
+      <div class="quick-stat"><strong>1 lugar</strong><span>Para horarios y avisos</span></div>
+      <div class="quick-stat"><strong>3 perfiles</strong><span>Jugador, DT y admin</span></div>
+      <div class="quick-stat"><strong>Online</strong><span>Consulta de cuotas y novedades</span></div>
     </div>
   </div>
 </section>
@@ -118,10 +124,10 @@
 </section>
 
 <footer class="site-footer">
-  <div class="wrap">Club de Voley â€” Sitio institucional Â· Panel de gestiÃ³n disponible para jugadores, directores tÃ©cnicos y administradores</div>
+  <div class="wrap">Club de Voley  Sitio institucional</div>
 </footer>
 
-<script src="js/api.js?v=20260415a"></script>
+<script src="js/api.jsv=20260415a"></script>
 <script>
 async function cargarPreview() {
   const cont = document.getElementById('noticias-preview');
@@ -129,7 +135,7 @@ async function cargarPreview() {
   try {
     const noticias = await apiFetch('/noticias');
     if (noticias.length === 0) {
-      cont.innerHTML = '<div class="empty-state" style="width:100%">TodavÃ­a no hay noticias publicadas.</div>';
+      cont.innerHTML = '<div class="empty-state" style="width:100%">Todav?a no hay noticias publicadas.</div>';
       dots.innerHTML = '';
       return;
     }
@@ -137,11 +143,11 @@ async function cargarPreview() {
       <article class="card carousel-card">
         <span class="meta">${new Date(n.fecha_publicacion).toLocaleDateString('es-AR')} Â· ${esc(n.autor || 'Club')}</span>
         <h3>${esc(n.titulo)}</h3>
-        <p>${esc(n.contenido.length > 140 ? n.contenido.slice(0,140) + '...' : n.contenido)}</p>
+        <p>${esc(n.contenido.length > 140  n.contenido.slice(0,140) + '...' : n.contenido)}</p>
       </article>`).join('');
     if (window.iniciarCarruseles) window.iniciarCarruseles();
   } catch (e) {
-    cont.innerHTML = `<div class="empty-state" style="width:100%">No se pudo conectar con el servidor. Â¿EstÃ¡ corriendo el backend? (${esc(e.message)})</div>`;
+    cont.innerHTML = `<div class="empty-state" style="width:100%">No se pudo conectar con el servidor. Â¿EstÃ¡ corriendo el backend (${esc(e.message)})</div>`;
     dots.innerHTML = '';
   }
 }

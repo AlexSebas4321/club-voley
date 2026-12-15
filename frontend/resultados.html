@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Resultados â€” Club de Voley</title>
-<link rel="stylesheet" href="css/style.css?v=20260408g">
+<link rel="stylesheet" href="css/style.cssv=20260408g">
 </head>
 <body>
 
@@ -40,13 +40,13 @@
   </div>
 </section>
 
-<footer class="site-footer"><div class="wrap">Club de Voley â€” Sitio institucional</div></footer>
+<footer class="site-footer"><div class="wrap">Club de Voley  Sitio institucional</div></footer>
 
-<script src="js/api.js?v=20260415a"></script>
+<script src="js/api.jsv=20260415a"></script>
 <script>
 function parseResultado(r) {
   const m = String(r || '').match(/(\d+)\s*[-:]\s*(\d+)/);
-  return m ? { a: Number(m[1]), b: Number(m[2]) } : null;
+  return m  { a: Number(m[1]), b: Number(m[2]) } : null;
 }
 function estadoPartido(resultado) {
   const p = parseResultado(resultado);
@@ -70,7 +70,7 @@ async function cargar() {
   try {
     const partidos = await apiFetch('/partidos');
     if (partidos.length === 0) {
-      cont.innerHTML = '<div class="empty-state">TodavÃ­a no hay partidos cargados.</div>';
+      cont.innerHTML = '<div class="empty-state">Todav?a no hay partidos cargados.</div>';
       return;
     }
     cont.innerHTML = partidos.map((p) => {
@@ -98,7 +98,7 @@ async function cargar() {
     }).join('');
     if (window.refrescarAnimaciones) window.refrescarAnimaciones();
   } catch (e) {
-    cont.innerHTML = `<div class="empty-state">No se pudo conectar con el servidor (${esc(e.message)}).</div>`;
+    cont.innerHTML = `<div class="empty-state">No se pudo conectar con el servidor (${esc(e.message)}).<br><small>Comprob que el backend est encendido y que la base de datos est configurada.</small></div>`;
   }
 }
 cargar();

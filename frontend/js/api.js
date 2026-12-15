@@ -58,7 +58,10 @@ async function apiFetch(path, { method = 'GET', body = null, auth = false } = {}
 
   if (!resp.ok) {
     const msg = (data && data.error) ? data.error : `Error ${resp.status}`;
-    throw new Error(msg);
+    const err = new Error(msg);
+    err.status = resp.status;
+    err.data = data;
+    throw err;
   }
   return data;
 }
@@ -124,7 +127,20 @@ document.addEventListener('click', (e) => {
 
 // Aparición suave de secciones y tarjetas al hacer scroll
 function prepararReveal() {
-  const elementos = document.querySelectorAll('.block > .wrap');
+  const elementos = Array.from(document.querySelectorAll([
+    '.block > .wrap',
+    '.card',
+    '.news-card',
+    '.schedule-card',
+    '.result-card',
+    '.score-row',
+    '.horario-row',
+    '.metrica',
+    '.gallery-grid .ph',
+    '.auth-card',
+    '.stat',
+    '.carousel-card'
+  ].join(',')));
 
   if (!('IntersectionObserver' in window)) {
     elementos.forEach((el) => el.classList.add('in-view'));
@@ -138,12 +154,15 @@ function prepararReveal() {
         observer.unobserve(entrada.target);
       }
     });
-  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
 
-  elementos.forEach((el) => {
+  elementos.forEach((el, i) => {
     if (el.dataset.revealPreparado) return;
     el.dataset.revealPreparado = '1';
     el.classList.add('reveal');
+    if (!el.style.getPropertyValue('--reveal-delay')) {
+      el.style.setProperty('--reveal-delay', Math.min((i % 10) * 45, 320) + 'ms');
+    }
     observer.observe(el);
   });
 }
