@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Noticias — Club de Voley</title>
+<title>Noticias â€” Club de Voley</title>
 <link rel="stylesheet" href="css/style.css?v=20260408g">
 </head>
 <body>
@@ -16,7 +16,7 @@
       <a href="noticias.html" class="active">Noticias</a>
       <a href="horarios.html">Horarios</a>
       <a href="resultados.html">Resultados</a>
-      <a href="galeria.html">Galería</a>
+      <a href="galeria.html">GalerÃ­a</a>
     </nav>
     <div class="nav-actions" id="nav-actions"></div>
   </div>
@@ -33,8 +33,8 @@
 <section class="block">
   <div class="wrap">
     <div class="section-title">
-      <h2>Últimas publicaciones</h2>
-      <span class="tag">Publicadas por directores técnicos y administración</span>
+      <h2>Ãšltimas publicaciones</h2>
+      <span class="tag">Publicadas por directores tÃ©cnicos y administraciÃ³n</span>
     </div>
     <div id="lista" class="news-grid">
       <div class="empty-state">Cargando noticias...</div>
@@ -42,16 +42,16 @@
   </div>
 </section>
 
-<footer class="site-footer"><div class="wrap">Club de Voley — Sitio institucional</div></footer>
+<footer class="site-footer"><div class="wrap">Club de Voley â€” Sitio institucional</div></footer>
 
-<script src="js/api.js?v=20260408g"></script>
+<script src="js/api.js?v=20260415a"></script>
 <script>
 async function cargar() {
   const cont = document.getElementById('lista');
   try {
     const noticias = await apiFetch('/noticias');
     if (noticias.length === 0) {
-      cont.innerHTML = '<div class="empty-state">Todavía no hay noticias publicadas. Volvé pronto.</div>';
+      cont.innerHTML = '<div class="empty-state">TodavÃ­a no hay noticias publicadas. VolvÃ© pronto.</div>';
       return;
     }
     cont.innerHTML = noticias.map((n, i) => {
@@ -82,3 +82,4 @@ cargar();
 </script>
 </body>
 </html>
+
