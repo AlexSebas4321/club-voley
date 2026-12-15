@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Noticias â€” Club de Voley</title>
+<title>Noticias — Club de Vóley</title>
 <link rel="stylesheet" href="css/style.css?v=20260415i">
 <link rel="stylesheet" href="css/anim.css?v=20260415i">
 </head>
@@ -11,13 +11,13 @@
 
 <header class="site-header">
   <div class="wrap nav-row">
-    <a class="brand" href="index.html"><span class="ball"></span> Club de Voley</a>
+    <a class="brand" href="index.html"><span class="ball"></span> Club de Vóley</a>
     <nav class="nav-links">
       <a href="index.html">Inicio</a>
       <a href="noticias.html" class="active">Noticias</a>
       <a href="horarios.html">Horarios</a>
       <a href="resultados.html">Resultados</a>
-      <a href="galeria.html">GalerÃ­a</a>
+      <a href="galeria.html">Galería</a>
     </nav>
     <div class="nav-actions" id="nav-actions"></div>
   </div>
@@ -34,8 +34,8 @@
 <section class="block">
   <div class="wrap">
     <div class="section-title">
-      <h2>Ãšltimas publicaciones</h2>
-      <span class="tag">Publicadas por directores tÃ©cnicos y administraciÃ³n</span>
+      <h2>Últimas publicaciones</h2>
+      <span class="tag">Publicadas por directores técnicos y administración</span>
     </div>
     <div id="lista" class="news-grid">
       <div class="empty-state">Cargando noticias...</div>
@@ -43,7 +43,7 @@
   </div>
 </section>
 
-<footer class="site-footer"><div class="wrap">Club de Voley  Sitio institucional</div></footer>
+<footer class="site-footer"><div class="wrap">Club de Vóley · Sitio institucional</div></footer>
 
 <script src="js/api.js?v=20260415i"></script>
 <script>
@@ -52,7 +52,7 @@ async function cargar() {
   try {
     const noticias = await apiFetch('/noticias');
     if (noticias.length === 0) {
-      cont.innerHTML = '<div class="empty-state">Todav?a no hay noticias publicadas. Volv pronto.</div>';
+      cont.innerHTML = '<div class="empty-state">Todavía no hay noticias publicadas. Volv pronto.</div>';
       return;
     }
     cont.innerHTML = noticias.map((n, i) => {
@@ -61,7 +61,7 @@ async function cargar() {
       const mes = fecha.toLocaleDateString('es-AR', { month: 'short' }).replace('.', '');
       const anio = fecha.getFullYear();
       return `
-      <article class="news-card ${i === 0  'news-card-featured' : ''}">
+      <article class="news-card ${i === 0 ? 'news-card-featured' : ''}">
         <div class="news-date">
           <span class="news-day">${dia}</span>
           <span class="news-month">${esc(mes)}</span>
@@ -76,7 +76,7 @@ async function cargar() {
     }).join('');
     if (window.refrescarAnimaciones) window.refrescarAnimaciones();
   } catch (e) {
-    cont.innerHTML = `<div class="empty-state">No se pudo conectar con el servidor (${esc(e.message)}).<br><small>Revis? que el backend y la base de datos est?n activos.</small><br><small>Comprob que el backend est encendido y que la base de datos est configurada.</small></div>`;
+    cont.innerHTML = `<div class="empty-state">No se pudo conectar con el servidor (${esc(e.message)}).<br><small>Revisá que el backend y la base de datos están activos.</small><br><small>Comprob que el backend est encendido y que la base de datos est configurada.</small></div>`;
   }
 }
 cargar();

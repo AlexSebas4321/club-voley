@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Resultados â€” Club de Voley</title>
+<title>Resultados — Club de Vóley</title>
 <link rel="stylesheet" href="css/style.css?v=20260415i">
 <link rel="stylesheet" href="css/anim.css?v=20260415i">
 </head>
@@ -11,13 +11,13 @@
 
 <header class="site-header">
   <div class="wrap nav-row">
-    <a class="brand" href="index.html"><span class="ball"></span> Club de Voley</a>
+    <a class="brand" href="index.html"><span class="ball"></span> Club de Vóley</a>
     <nav class="nav-links">
       <a href="index.html">Inicio</a>
       <a href="noticias.html">Noticias</a>
       <a href="horarios.html">Horarios</a>
       <a href="resultados.html" class="active">Resultados</a>
-      <a href="galeria.html">GalerÃ­a</a>
+      <a href="galeria.html">Galería</a>
     </nav>
     <div class="nav-actions" id="nav-actions"></div>
   </div>
@@ -34,20 +34,20 @@
 <section class="block">
   <div class="wrap">
     <div class="section-title">
-      <h2>Ãšltimos encuentros</h2>
-      <span class="tag">Actualizados por el cuerpo tÃ©cnico</span>
+      <h2>Últimos encuentros</h2>
+      <span class="tag">Actualizados por el cuerpo técnico</span>
     </div>
     <div id="lista" class="results-list"><div class="empty-state">Cargando resultados...</div></div>
   </div>
 </section>
 
-<footer class="site-footer"><div class="wrap">Club de Voley  Sitio institucional</div></footer>
+<footer class="site-footer"><div class="wrap">Club de Vóley · Sitio institucional</div></footer>
 
 <script src="js/api.js?v=20260415i"></script>
 <script>
 function parseResultado(r) {
   const m = String(r || '').match(/(\d+)\s*[-:]\s*(\d+)/);
-  return m  { a: Number(m[1]), b: Number(m[2]) } : null;
+  return m ? { a: Number(m[1]), b: Number(m[2]) } : null;
 }
 function estadoPartido(resultado) {
   const p = parseResultado(resultado);
@@ -71,7 +71,7 @@ async function cargar() {
   try {
     const partidos = await apiFetch('/partidos');
     if (partidos.length === 0) {
-      cont.innerHTML = '<div class="empty-state">Todav?a no hay partidos cargados.</div>';
+      cont.innerHTML = '<div class="empty-state">Todavía no hay partidos cargados.</div>';
       return;
     }
     cont.innerHTML = partidos.map((p) => {
@@ -92,14 +92,14 @@ async function cargar() {
           <div class="result-meta">${esc(f.full)}</div>
         </div>
         <div class="result-side">
-          <div class="result-score">${esc(p.resultado || 'â€”')}</div>
+          <div class="result-score">${esc(p.resultado || '—')}</div>
           <span class="result-badge ${estado.cls}">${estado.label}</span>
         </div>
       </article>`;
     }).join('');
     if (window.refrescarAnimaciones) window.refrescarAnimaciones();
   } catch (e) {
-    cont.innerHTML = `<div class="empty-state">No se pudo conectar con el servidor (${esc(e.message)}).<br><small>Revis? que el backend y la base de datos est?n activos.</small><br><small>Comprob que el backend est encendido y que la base de datos est configurada.</small></div>`;
+    cont.innerHTML = `<div class="empty-state">No se pudo conectar con el servidor (${esc(e.message)}).<br><small>Revisá que el backend y la base de datos están activos.</small><br><small>Comprob que el backend est encendido y que la base de datos est configurada.</small></div>`;
   }
 }
 cargar();

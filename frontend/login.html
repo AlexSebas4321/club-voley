@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Iniciar sesión - Club de Voley</title>
+<title>Iniciar sesión - Club de Vóley</title>
 <link rel="stylesheet" href="css/style.css?v=20260415i">
 <link rel="stylesheet" href="css/anim.css?v=20260415i">
 </head>
@@ -15,7 +15,7 @@
 <section class="auth-hero">
   <div class="auth-brand">
     <span class="ball big-ball"></span>
-    <h1>Club de Voley</h1>
+    <h1>Club de Vóley</h1>
       <p>Toda la información del club en un solo lugar</p>
       <a class="auth-back" href="index.html">← Volver al inicio</a>
   </div>
@@ -45,7 +45,7 @@
             </div>
           </div>
           <button class="btn btn-primary btn-block" type="submit">Ingresar</button>
-          <p class="auth-hint">?No tenés cuenta? Usá el formulario de registro.</p>
+          <p class="auth-hint">¿No tenés cuenta? Usá el formulario de registro.</p>
         </form>
         <div class="auth-perks">
           <span class="auth-perks-title">Un acceso para todo el club</span>
@@ -117,7 +117,7 @@
   </div>
 </section>
 
-<footer class="site-footer"><div class="wrap">Club de Voley ? Sitio institucional</div></footer>
+<footer class="site-footer"><div class="wrap">Club de Vóley · Sitio institucional</div></footer>
 
 <script src="js/api.js?v=20260415i"></script>
 <script>
@@ -130,12 +130,12 @@ document.getElementById('form-login').addEventListener('submit', async (e) => {
       method: 'POST',
       body: {
         email: document.getElementById('login-email').value,
-        contraseñalue,
+        contrasena: document.getElementById('login-pass').value,
       },
     });
     Sesion.guardar(data.token, data.usuario);
-    const destino = data.usuario.rol === 'administrador'  'panel-admin.html'
-                  : data.usuario.rol === 'director_tecnico'  'panel-director.html'
+    const destino = data.usuario.rol === 'administrador' ? 'panel-admin.html'
+                  : data.usuario.rol === 'director_tecnico' ? 'panel-director.html'
                   : 'panel-jugador.html';
     window.location.href = destino;
   } catch (err) {
@@ -153,12 +153,12 @@ document.getElementById('form-registro').addEventListener('submit', async (e) =>
       body: {
         nombre: document.getElementById('reg-nombre').value,
         email: document.getElementById('reg-email').value,
-        contraseñalue,
+        contrasena: document.getElementById('reg-pass').value,
         fecha_nacimiento: document.getElementById('reg-nacimiento').value || null,
         posicion: document.getElementById('reg-posicion').value || null,
       },
     });
-    alertBox.innerHTML = `<div class="alert alert-ok">Cuenta creada. Ya pod?s iniciar sesi?n con tu email y contrase?a.</div>`;
+    alertBox.innerHTML = `<div class="alert alert-ok">Cuenta creada. Ya podés iniciar sesión con tu email y contraseña.</div>`;
     e.target.reset();
   } catch (err) {
     alertBox.innerHTML = `<div class="alert alert-error">${esc(err.message)}</div>`;
@@ -175,7 +175,6 @@ document.querySelectorAll('.pass-toggle').forEach((boton) => {
     boton.textContent = visible ? 'Mostrar' : 'Ocultar';
     boton.setAttribute('aria-label', visible ? 'Mostrar contraseña' : 'Ocultar contraseña');
   });
-});
 });
 </script>
 </body>

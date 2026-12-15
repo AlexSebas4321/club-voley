@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Horarios â€” Club de Voley</title>
+<title>Horarios — Club de Vóley</title>
 <link rel="stylesheet" href="css/style.css?v=20260415i">
 <link rel="stylesheet" href="css/anim.css?v=20260415i">
 </head>
@@ -11,13 +11,13 @@
 
 <header class="site-header">
   <div class="wrap nav-row">
-    <a class="brand" href="index.html"><span class="ball"></span> Club de Voley</a>
+    <a class="brand" href="index.html"><span class="ball"></span> Club de Vóley</a>
     <nav class="nav-links">
       <a href="index.html">Inicio</a>
       <a href="noticias.html">Noticias</a>
       <a href="horarios.html" class="active">Horarios</a>
       <a href="resultados.html">Resultados</a>
-      <a href="galeria.html">GalerÃ­a</a>
+      <a href="galeria.html">Galería</a>
     </nav>
     <div class="nav-actions" id="nav-actions"></div>
   </div>
@@ -27,7 +27,7 @@
   <div class="wrap">
     <div class="eyebrow">Entrenamientos</div>
     <h1>Horarios del <span class="text-gradient">club</span></h1>
-    <p class="lead">Encontr el d?a, hora y lugar de entrenamiento de cada equipo.</p>
+    <p class="lead">Encontrá el día, hora y lugar de entrenamiento de cada equipo.</p>
   </div>
 </section>
 
@@ -35,17 +35,17 @@
   <div class="wrap">
     <div class="section-title">
       <h2>Cronograma semanal</h2>
-      <span class="tag">Organizado por equipo y categor?an>
+      <span class="tag">Organizado por equipo y categoría</span>
     </div>
     <div id="lista" class="schedule-list"><div class="empty-state">Cargando horarios...</div></div>
   </div>
 </section>
 
-<footer class="site-footer"><div class="wrap">Club de Voley  Sitio institucional</div></footer>
+<footer class="site-footer"><div class="wrap">Club de Vóley · Sitio institucional</div></footer>
 
 <script src="js/api.js?v=20260415i"></script>
 <script>
-const DIAS = { lunes:1, martes:2, 'miÃ©rcoles':3, miercoles:3, jueves:4, viernes:5, 'sÃ¡bado':6, sabado:6, domingo:7 };
+const DIAS = { lunes:1, martes:2, 'miércoles':3, miercoles:3, jueves:4, viernes:5, 'sábado':6, sabado:6, domingo:7 };
 function ordenDia(d){ return DIAS[(d||'').toLowerCase().trim()] || 99; }
 
 async function cargar() {
@@ -53,7 +53,7 @@ async function cargar() {
   try {
     const horarios = await apiFetch('/horarios');
     if (horarios.length === 0) {
-      cont.innerHTML = '<div class="empty-state">AÃºn no hay horarios cargados.</div>';
+      cont.innerHTML = '<div class="empty-state">Aún no hay horarios cargados.</div>';
       return;
     }
     const porEquipo = {};
@@ -71,7 +71,7 @@ async function cargar() {
           </span>
           <div>
             <h3>${esc(equipo)}</h3>
-            <p>${filas.length} ${filas.length === 1  'entrenamiento semanal' : 'entrenamientos semanales'}</p>
+            <p>${filas.length} ${filas.length === 1 ? 'entrenamiento semanal' : 'entrenamientos semanales'}</p>
           </div>
         </div>
         <div class="schedule-rows">
@@ -92,7 +92,7 @@ async function cargar() {
     }).join('');
     if (window.refrescarAnimaciones) window.refrescarAnimaciones();
   } catch (e) {
-    cont.innerHTML = `<div class="empty-state">No se pudo conectar con el servidor (${esc(e.message)}).<br><small>Revis? que el backend y la base de datos est?n activos.</small><br><small>Comprob que el backend est encendido y que la base de datos est configurada.</small></div>`;
+    cont.innerHTML = `<div class="empty-state">No se pudo conectar con el servidor (${esc(e.message)}).<br><small>Revisá que el backend y la base de datos están activos.</small><br><small>Comprob que el backend est encendido y que la base de datos est configurada.</small></div>`;
   }
 }
 cargar();

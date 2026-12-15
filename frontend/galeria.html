@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GalerÃ­a â€” Club de Voley</title>
+<title>Galería — Club de Vóley</title>
 <link rel="stylesheet" href="css/style.css?v=20260415i">
 <link rel="stylesheet" href="css/anim.css?v=20260415i">
 </head>
@@ -11,13 +11,13 @@
 
 <header class="site-header">
   <div class="wrap nav-row">
-    <a class="brand" href="index.html"><span class="ball"></span> Club de Voley</a>
+    <a class="brand" href="index.html"><span class="ball"></span> Club de Vóley</a>
     <nav class="nav-links">
       <a href="index.html">Inicio</a>
       <a href="noticias.html">Noticias</a>
       <a href="horarios.html">Horarios</a>
       <a href="resultados.html">Resultados</a>
-      <a href="galeria.html" class="active">GalerÃ­a</a>
+      <a href="galeria.html" class="active">Galería</a>
     </nav>
     <div class="nav-actions" id="nav-actions"></div>
   </div>
@@ -26,7 +26,7 @@
 <section class="block">
   <div class="wrap">
     <div class="section-title">
-      <h2>GalerÃ­a de fotos</h2>
+      <h2>Galería de fotos</h2>
       <span class="tag">Entrenamientos, partidos y eventos del club</span>
     </div>
 
@@ -39,7 +39,7 @@
             <figcaption>Pretemporada</figcaption>
           </figure>
           <figure class="gallery-slide">
-            <img src="img/galeria-2.jpg" alt="Partido de vÃ³ley en cancha" loading="lazy">
+            <img src="img/galeria-2.jpg" alt="Partido de vóley en cancha" loading="lazy">
             <figcaption>Mayores A vs. Del Sur</figcaption>
           </figure>
           <figure class="gallery-slide">
@@ -47,7 +47,7 @@
             <figcaption>Entrenamiento Sub-14</figcaption>
           </figure>
           <figure class="gallery-slide">
-            <img src="img/galeria-4.jpg" alt="AcciÃ³n de juego" loading="lazy">
+            <img src="img/galeria-4.jpg" alt="Acción de juego" loading="lazy">
             <figcaption>Torneo apertura</figcaption>
           </figure>
           <figure class="gallery-slide">
@@ -55,7 +55,7 @@
             <figcaption>Festejo del plantel</figcaption>
           </figure>
           <figure class="gallery-slide">
-            <img src="img/galeria-6.jpg" alt="Entrenamiento de vÃ³ley" loading="lazy">
+            <img src="img/galeria-6.jpg" alt="Entrenamiento de vóley" loading="lazy">
             <figcaption>Jornada del club</figcaption>
           </figure>
         </div>
@@ -75,7 +75,7 @@
   </div>
 </section>
 
-<footer class="site-footer"><div class="wrap">Club de Voley  Sitio institucional</div></footer>
+<footer class="site-footer"><div class="wrap">Club de Vóley · Sitio institucional</div></footer>
 <script src="js/api.js?v=20260415i"></script>
 <script>
 (function () {
@@ -90,14 +90,14 @@
   let timer = null;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function perView() { return window.innerWidth < 700  1 : window.innerWidth < 980  2 : 3; }
+  function perView() { return window.innerWidth < 700 ? 1 : window.innerWidth < 980 ? 2 : 3; }
   function maxIndex() { return Math.max(0, slides.length - perView()); }
   function renderDots() {
     dotsWrap.innerHTML = '';
     const total = maxIndex() + 1;
     for (let i = 0; i < total; i++) {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'carousel-dot' + (i === index  ' is-active' : '');
+      b.type = 'button'; b.className = 'carousel-dot' + (i === index ? ' is-active' : '');
       b.setAttribute('aria-label', 'Ir a grupo ' + (i + 1));
       b.addEventListener('click', () => goTo(i, true));
       dotsWrap.appendChild(b);
@@ -113,7 +113,7 @@
   }
   function goTo(i, restart) { index = Math.max(0, Math.min(i, maxIndex())); update(); if (restart) start(); }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
-  function start() { stop(); if (reduce || maxIndex() < 1) return; timer = setInterval(() => goTo(index >= maxIndex()  0 : index + 1, false), 3500); }
+  function start() { stop(); if (reduce || maxIndex() < 1) return; timer = setInterval(() => goTo(index >= maxIndex() ? 0 : index + 1, false), 3500); }
   prev.addEventListener('click', () => goTo(index - 1, true));
   next.addEventListener('click', () => goTo(index + 1, true));
   root.addEventListener('mouseenter', stop);
